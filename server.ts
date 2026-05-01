@@ -1,42 +1,36 @@
-import express from 'express';
-import cors from 'cors';
+import express, { Request, Response } from 'express';
 import cookieParser from 'cookie-parser';
-import dotenv from 'dotenv';
-import db from './_helpers/db';
-import errorHandler from './_middleware/error-handler';
-import swaggerRouter from './_helpers/swagger';
-import accountsRouter from './accounts/accounts.controller';
-
-dotenv.config();
+import { initDb } from './db';
+import accountRouter from './accounts/account.routes';
 
 const app = express();
-const port = process.env.PORT || 4001;
+const port = 4000;
 
-app.use(cors({
-  origin: true,
-  credentials: true,
-}));
-app.use(cookieParser());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use('/accounts', accountRouter);
 
-app.use('/api-docs', swaggerRouter);
-app.use('/accounts', accountsRouter);
-app.use(errorHandler);
+app.get('/', (_req: Request, res: Response) => {
+  res.json({ message: 'Node MySQL API is running' });
+});
 
-async function startServer() {
-  try {
-    await db.initialize();
-    console.log('Database connected successfully');
-    
-    app.listen(port, () => {
-      console.log(`Server running on port ${port}`);
-      console.log(`Swagger documentation available at http://localhost:${port}/api-docs`);
-    });
-  } catch (error) {
-    console.error('Failed to start server:', error);
-    process.exit(1);
-  }
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok' });
+});
+
+async function main() {
+  console.log('Starting Node MySQL API...');
+  console.log('Database initialization is running from the db module.');
+
+  await initDb;
+  console.log('Database module loaded successfully.');
+
+  app.listen(port, () => {
+    console.log(`Server running on http://localhost:${port}`);
+  });
 }
 
-startServer();
+main().catch((error) => {
+  console.error('Startup failed:', error);
+  process.exit(1);
+});

@@ -1,31 +1,19 @@
 {
-  "development": {
-    "db": {
-      "host": "localhost",
-      "port": 3306,
-      "user": "root",
-      "password": "",
-      "database": "boilerplate_db"
-    },
-    "jwt": {
-      "secret": "your-super-secret-jwt-key-change-this-in-production",
-      "expiresIn": "15m"
-    },
-    "refreshToken": {
-      "expiresIn": "7d"
-    },
-    "email": {
-      "host": "smtp.ethereal.email",
-      "port": 587,
-      "secure": false,
-      "auth": {
-        "user": "joyce.leuschke@ethereal.email",
-        "pass": "TMjGANu1uUEkE9qxqR"
-      },
-      "from": "noreply@yourapp.com"
-    },
-    "app": {
-      "url": "http://localhost:4000"
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "user": "root",
+    "password": "ucmngwapoko",
+    "database": "node_boilerplate_api"
+  },
+  "jwtSecret": "your-super-secret-jwt-key-change-this",
+  "emailFrom": "info@node-mysql-api.com",
+  "smtpOptions": {
+    "host": "smtp.ethereal.email",
+    "port": 587,
+    "auth": {
+      "user": "kaleigh.nader@ethereal.email",
+      "pass": "4P6hZfz2zj8BUrY8bP"
     }
   }
 }
